@@ -1,0 +1,11 @@
+{
+  "name": "lokalens-json",
+  "version": "0.1.0",
+  "description": "Offline JSON localization checks for translators and CI",
+  "license": "MIT",
+  "main": "core.js",
+  "bin": {"lokalens": "cli.js"},
+  "scripts": {"test": "node --test"},
+  "engines": {"node": ">=20"},
+  "files": ["cli.js", "bundle.js", "core.js", "index.html", "examples"]
+}

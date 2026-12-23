@@ -1,0 +1,8 @@
+{
+  "checkout": {
+    "hello": "Halo",
+    "items_other": "{{count}} barang",
+    "pay": "",
+    "back": "Kembali"
+  }
+}

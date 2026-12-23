@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LokaLens · Translation checks</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5% 50px;max-width:1200px;background:#f5f6f1;color:#152f30;font:16px/1.5 system-ui,sans-serif}
+header,.bar,label,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid #cdd7d2;justify-content:space-between}
+strong{font-size:22px;letter-spacing:-1px}
+strong b{display:inline-block;background:#164c44;color:#dafa92;border-radius:9px;padding:0 9px;margin-right:9px}
+small{color:#42625a}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.05em;line-height:1.1;margin:36px 0 10px}
+p{margin:0 0 23px;color:#45605c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article,section{min-width:0;border:1px solid #ced9d3;background:white;border-radius:15px;overflow:hidden}
+article label,section .bar{padding:13px 18px;justify-content:space-between;font-weight:650}
+textarea{width:100%;border:0;border-top:1px solid #dee6e1;background:#fcfdfa;display:block;resize:vertical;height:237px;padding:15px;color:#193f39;font:14px/1.6 monospace}
+button,input{font:inherit;border:1px solid #bdcec6;border-radius:8px;color:inherit;padding:7px 12px;background:white}
+button{font-size:14px;font-weight:600;cursor:pointer}button:hover{background:#edf5df}
+:focus-visible{outline:3px solid #4384bd;outline-offset:-3px}
+#check{background:#164c44;color:white;margin-left:auto;padding:11px 21px}
+#check:hover{background:#246354}
+#controls{margin:19px 0;font-size:14px}
+#lang{width:83px}input[type=checkbox]{width:18px;height:18px;accent-color:#164c44}
+.row{padding:13px 18px;border-top:1px solid #e1e7e1;font-size:14px;overflow-wrap:anywhere}
+code{font-weight:bold;flex:1;min-width:155px;white-space:pre-wrap}
+.tag{color:#912f29;background:#ffebe6;font-size:12px;font-weight:650;padding:4px 10px;border-radius:6px;min-width:92px;text-align:center}
+.warning{color:#855511;background:#fff2cb}
+#summary{color:#154e42}footer{margin-top:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}textarea{height:190px}#check{width:100%}.row{gap:8px}.row span:last-child{width:100%}}
+</style>
+<header><strong><b>◫</b>LokaLens</strong><small>● &nbsp; Local only · No uploads</small></header>
+<main>
+<h1>Check your translations</h1>
+<p>Compare two JSON files for missing keys, blank text and broken placeholders.</p>
+<div class="grid">
+<article><label for="source">Source JSON <button type="button" id="loadS">Open source file</button></label><textarea id="source" spellcheck="false"></textarea></article>
+<article><label for="target">Target JSON <button type="button" id="loadT">Open target file</button></label><textarea id="target" spellcheck="false"></textarea></article>
+</div>
+<div id="controls" class="bar">
+<label>Target locale <input id="lang" value="id" maxlength="45"></label>
+<label><input type="checkbox" id="plural" checked>Adapt plural suffixes</label>
+<button id="demo">Reset demo</button><button id="check">Run checks →</button>
+</div>
+<section aria-label="Results">
+<div class="bar"><span role="status" id="summary"></span><button id="save">Save JSON report</button></div>
+<div id="rows"></div>
+</section>
+<footer><small>Checks structure, not meaning. Review wording with a native speaker. Reports include key paths and placeholder names.</small></footer>
+</main>
+<script src="core.js"></script>
+<script>
+const el = id => document.getElementById(id)
+let report
+function clearReport(message) {
+  report = null
+  el('save').disabled = true
+  el('summary').textContent = message
+  el('rows').replaceChildren()
+}
+function run() {
+  clearReport('')
+  try {
+    report = LokaLens.audit(el('source').value,el('target').value,el('lang').value.trim(),el('plural').checked)
+    el('save').disabled = false
+    el('summary').textContent = report.checked+' checked  ·  '+report.errors+(report.errors===1?' error  ·  ':' errors  ·  ')+report.warnings+(report.warnings===1?' warning':' warnings')
+    for (const issue of report.issues.slice(0,200)) {
+      const row = document.createElement('div')
+      row.className = 'row'
+      for (const [tag,text,cls] of [['span',issue.code,'tag '+issue.severity],['code',issue.path,''],['span',issue.message,'']]) {
+        const part = document.createElement(tag)
+        part.className = cls
+        part.textContent = text
+        row.append(part)
+      }
+      el('rows').append(row)
+    }
+    if (report.issues.length>200) el('summary').append(' · Showing first 200')
+  } catch(e) {clearReport(e.message)}
+}
+function demo() {
+  el('source').value = "{\n  \"checkout\": {\n    \"hello\": \"Hello, {{name}}\",\n    \"items_one\": \"{{count}} item\",\n    \"items_other\": \"{{count}} items\",\n    \"pay\": \"Pay {total}\",\n    \"cancel\": \"Cancel\"\n  }\n}"
+  el('target').value = "{\n  \"checkout\": {\n    \"hello\": \"Halo\",\n    \"items_other\": \"{{count}} barang\",\n    \"pay\": \"\",\n    \"back\": \"Kembali\"\n  }\n}"
+  el('lang').value = 'id'
+  el('plural').checked = true
+  run()
+}
+for (const id of ['source','target','lang','plural'])
+  el(id).oninput = () => clearReport('Input changed. Run checks again.')
+for (const [button,id] of [['loadS','source'],['loadT','target']]) {
+  el(button).onclick = () => {
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.accept = '.json,application/json'
+    input.onchange = async () => {
+      const file = input.files[0]
+      if (!file) return
+      try {
+        if(file.size>8000000) throw Error('File too large')
+        el(id).value = new TextDecoder('utf-8', {fatal:true}).decode(await file.arrayBuffer())
+        el(id).oninput()
+      } catch(e){clearReport(e.message)}
+    }
+    input.click()
+  }
+}
+el('save').onclick = () => {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+  link.download = 'lokalens-report.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+el('check').onclick = run
+el('demo').onclick = demo
+demo()
+</script>
+</html>

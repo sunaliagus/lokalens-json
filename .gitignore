@@ -1,0 +1,6 @@
+node_modules/
+*.tgz
+lokalens-report.json
+.env*
+.DS_Store
+/LokaLens.html
