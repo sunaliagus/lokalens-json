@@ -23,9 +23,9 @@ Contoh latihan tersedia di folder **examples**. Bandingkan **en.json** dengan **
 
 ## Instalasi untuk developer
 
-Gunakan Node.js 20 atau lebih baru. Perintah berikut memasang versi 0.2.0 langsung dari GitHub. Sesuaikan lokasi berkas terjemahan dengan proyek Anda.
+Gunakan Node.js 20 atau lebih baru. Perintah berikut memasang [LokaLens 0.2.0 dari npm](https://www.npmjs.com/package/lokalens-json/v/0.2.0). Sesuaikan lokasi berkas terjemahan dengan proyek Anda.
 
 ```sh
-npm install --save-dev https://codeload.github.com/sunaliagus/lokalens-json/tar.gz/736973fab0bb8c0d377018e5c009ea34fe1070e8
+npm install --save-dev lokalens-json@0.2.0
 npx lokalens locales/en.json locales/id.json --locale id
 ```

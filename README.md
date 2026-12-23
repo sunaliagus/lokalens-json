@@ -10,10 +10,10 @@ Catch broken translation variables before a release. Translators can open a loca
 
 Open the [online checker](https://lokalens-json.teddyf-9719.chatgpt.site) and click **Try fixed example** to compare a broken checkout with its corrected translation. Files are processed in your browser. [Download a single offline HTML file](https://lokalens-json.teddyf-9719.chatgpt.site/LokaLens.html) for disconnected work.
 
-Install version 0.2.0 directly from the tested GitHub commit with npm and Node 20+. Substitute the paths to your own locale files.
+Install [LokaLens 0.2.0 from npm](https://www.npmjs.com/package/lokalens-json/v/0.2.0) with Node 20+. Substitute the paths to your own locale files.
 
 ```sh
-npm install --save-dev https://codeload.github.com/sunaliagus/lokalens-json/tar.gz/736973fab0bb8c0d377018e5c009ea34fe1070e8
+npm install --save-dev lokalens-json@0.2.0
 npx lokalens locales/en.json locales/id.json --locale id
 ```
 
