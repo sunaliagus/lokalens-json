@@ -1,11 +1,51 @@
 {
   "name": "lokalens-json",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline JSON localization checks for translators and CI",
   "license": "MIT",
   "main": "core.js",
-  "bin": {"lokalens": "cli.js"},
-  "scripts": {"test": "node --test"},
-  "engines": {"node": ">=20"},
-  "files": ["cli.js", "bundle.js", "core.js", "index.html", "examples"]
+  "bin": {
+    "lokalens": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:package": "node scripts/verify-package.cjs",
+    "prepublishOnly": "npm test && npm run test:package"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "cli.js",
+    "bundle.js",
+    "core.js",
+    "index.html",
+    "examples",
+    "index.d.ts",
+    "README.id.md",
+    "CONTRIBUTING.md",
+    "FIELD-TEST.md"
+  ],
+  "types": "index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sunaliagus/lokalens-json.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sunaliagus/lokalens-json/issues"
+  },
+  "homepage": "https://github.com/sunaliagus/lokalens-json#readme",
+  "keywords": [
+    "i18n",
+    "l10n",
+    "localization",
+    "translation",
+    "json",
+    "cli",
+    "plural-rules"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

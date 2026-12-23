@@ -15,7 +15,7 @@ small{color:#42625a}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.05em;line
 p{margin:0 0 23px;color:#45605c}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 article,section{min-width:0;border:1px solid #ced9d3;background:white;border-radius:15px;overflow:hidden}
-article label,section .bar{padding:13px 18px;justify-content:space-between;font-weight:650}
+article .bar,section .bar{padding:13px 18px;justify-content:space-between;font-weight:650}
 textarea{width:100%;border:0;border-top:1px solid #dee6e1;background:#fcfdfa;display:block;resize:vertical;height:237px;padding:15px;color:#193f39;font:14px/1.6 monospace}
 button,input{font:inherit;border:1px solid #bdcec6;border-radius:8px;color:inherit;padding:7px 12px;background:white}
 button{font-size:14px;font-weight:600;cursor:pointer}button:hover{background:#edf5df}
@@ -30,25 +30,26 @@ code{font-weight:bold;flex:1;min-width:155px;white-space:pre-wrap}
 .warning{color:#855511;background:#fff2cb}
 #summary{color:#154e42}footer{margin-top:20px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}textarea{height:190px}#check{width:100%}.row{gap:8px}.row span:last-child{width:100%}}
+a{color:#16564c;font-weight:600;font-size:14px;text-underline-offset:3px}nav{margin-bottom:10px}button:disabled{opacity:.6;cursor:default}
 </style>
-<header><strong><b>◫</b>LokaLens</strong><small>● &nbsp; Local only · No uploads</small></header>
+<header><strong><b>◫</b>LokaLens</strong><small>Files stay in your browser</small></header>
 <main>
 <h1>Check your translations</h1>
 <p>Compare two JSON files for missing keys, blank text and broken placeholders.</p>
 <div class="grid">
-<article><label for="source">Source JSON <button type="button" id="loadS">Open source file</button></label><textarea id="source" spellcheck="false"></textarea></article>
-<article><label for="target">Target JSON <button type="button" id="loadT">Open target file</button></label><textarea id="target" spellcheck="false"></textarea></article>
+<article><div class="bar"><label for="source">Source JSON</label><button type="button" id="loadS">Open source file</button></div><textarea id="source" spellcheck="false"></textarea></article>
+<article><div class="bar"><label for="target">Target JSON</label><button type="button" id="loadT">Open target file</button></div><textarea id="target" spellcheck="false"></textarea></article>
 </div>
 <div id="controls" class="bar">
 <label>Target locale <input id="lang" value="id" maxlength="45"></label>
 <label><input type="checkbox" id="plural" checked>Adapt plural suffixes</label>
-<button id="demo">Reset demo</button><button id="check">Run checks →</button>
+<button id="demo">Reset demo</button><button id="fix" hidden>Try fixed example</button><button id="check">Run checks</button>
 </div>
 <section aria-label="Results">
 <div class="bar"><span role="status" id="summary"></span><button id="save">Save JSON report</button></div>
 <div id="rows"></div>
 </section>
-<footer><small>Checks structure, not meaning. Review wording with a native speaker. Reports include key paths and placeholder names.</small></footer>
+<footer><nav class="bar"><a href="https://github.com/sunaliagus/lokalens-json">Source &amp; CLI</a><a href="https://github.com/sunaliagus/lokalens-json/issues/new/choose">Report an issue</a><a href="https://github.com/sunaliagus/lokalens-json/blob/main/README.id.md">Panduan Indonesia</a></nav><small>Checks structure, not meaning. Review wording with a native speaker. Reports include key paths and placeholder names.</small></footer>
 </main>
 <script src="core.js"></script>
 <script>
@@ -56,6 +57,7 @@ const el = id => document.getElementById(id)
 let report
 function clearReport(message) {
   report = null
+  el("fix").hidden = true
   el('save').disabled = true
   el('summary').textContent = message
   el('rows').replaceChildren()
@@ -85,6 +87,11 @@ function demo() {
   el('target').value = "{\n  \"checkout\": {\n    \"hello\": \"Halo\",\n    \"items_other\": \"{{count}} barang\",\n    \"pay\": \"\",\n    \"back\": \"Kembali\"\n  }\n}"
   el('lang').value = 'id'
   el('plural').checked = true
+  run()
+  el('fix').hidden = false
+}
+el('fix').onclick = () => {
+  el('target').value = "{\n  \"checkout\": {\n    \"hello\": \"Halo, {{name}}\",\n    \"items_other\": \"{{count}} barang\",\n    \"pay\": \"Bayar {total}\",\n    \"cancel\": \"Batal\"\n  }\n}"
   run()
 }
 for (const id of ['source','target','lang','plural'])

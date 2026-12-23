@@ -2,9 +2,22 @@
 
 Catch broken translation variables before a release. Translators can open a local HTML page, while maintainers can run the same checks in CI. No install, account, API key or network request is needed after download.
 
-[Versi Indonesia](README.id.md) · [Field test](FIELD-TEST.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Try the live demo**](https://lokalens-json.teddyf-9719.chatgpt.site) · [Versi Indonesia](README.id.md) · [Field test](FIELD-TEST.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
-![LokaLens reviewing an Indonesian checkout translation](demo.png)
+![LokaLens reviewing an Indonesian checkout translation](https://raw.githubusercontent.com/sunaliagus/lokalens-json/main/demo.png)
+
+## Use in your project
+
+Open the [online checker](https://lokalens-json.teddyf-9719.chatgpt.site) and click **Try fixed example** to compare a broken checkout with its corrected translation. Files are processed in your browser. [Download a single offline HTML file](https://lokalens-json.teddyf-9719.chatgpt.site/LokaLens.html) for disconnected work.
+
+Install the [npm package](https://www.npmjs.com/package/lokalens-json) with Node 20+ and use your own locale paths:
+
+```sh
+npm install --save-dev lokalens-json@0.2.0
+npx lokalens locales/en.json locales/id.json --locale id
+```
+
+In CI, run the second command after `npm ci`. The library includes TypeScript declarations. For a real-world use case or false positive, [share feedback](https://github.com/sunaliagus/lokalens-json/issues/new/choose) using synthetic data.
 
 ## Try the checkout example
 
@@ -40,7 +53,7 @@ Use `--json` for machine-readable output. Exit **0** means no blocking issues, *
 ## API
 
 ```js
-const {audit} = require('./core')
+const {audit} = require('lokalens-json')
 const result = audit('{"hello":"Hello {{name}}"}', '{"hello":"Halo"}', 'id')
 console.log(result.issues[0]) // path /hello, code lost-token, severity error
 ```
