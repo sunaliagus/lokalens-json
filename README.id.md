@@ -20,3 +20,12 @@ Periksa berkas terjemahan JSON tanpa mengirim isinya ke server. Semua pemeriksaa
 | extra | Periksa pemakaian kunci sebelum menghapusnya. |
 
 Contoh latihan tersedia di folder **examples**. Bandingkan **en.json** dengan **broken.json**, lalu coba **id.json**. Pemeriksaan ini tidak menilai makna, gaya bahasa, atau format ICU kompleks. Baca [batasan dan panduan CI](README.md).
+
+## Instalasi untuk developer
+
+Gunakan Node.js 20 atau lebih baru. Perintah berikut memasang versi 0.2.0 langsung dari GitHub. Sesuaikan lokasi berkas terjemahan dengan proyek Anda.
+
+```sh
+npm install --save-dev https://codeload.github.com/sunaliagus/lokalens-json/tar.gz/736973fab0bb8c0d377018e5c009ea34fe1070e8
+npx lokalens locales/en.json locales/id.json --locale id
+```
