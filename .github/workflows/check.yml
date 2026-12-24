@@ -23,3 +23,4 @@ jobs:
       - run: node --test
       - run: node cli.js examples/en.json examples/id.json --locale id --strict
       - run: npm run test:package
+      - run: node scripts/build-pages.cjs

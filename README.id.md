@@ -1,6 +1,6 @@
 # LokaLens untuk penerjemah
 
-[Coba demo online](https://lokalens-json.teddyf-9719.chatgpt.site) dan klik **Try fixed example** untuk melihat contoh yang sudah diperbaiki. [Unduh aplikasi offline](https://lokalens-json.teddyf-9719.chatgpt.site/LokaLens.html).
+[Coba demo online](https://sunaliagus.github.io/lokalens-json/) dan klik **Try fixed example** untuk melihat contoh yang sudah diperbaiki. [Unduh aplikasi offline](https://sunaliagus.github.io/lokalens-json/LokaLens.html).
 
 Periksa berkas terjemahan JSON tanpa mengirim isinya ke server. Semua pemeriksaan berjalan di perangkat Anda.
 

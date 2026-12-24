@@ -4,3 +4,4 @@ lokalens-report.json
 .env*
 .DS_Store
 /LokaLens.html
+/dist/

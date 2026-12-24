@@ -2,13 +2,13 @@
 
 Catch broken translation variables before a release. Translators can open a local HTML page, while maintainers can run the same checks in CI. No install, account, API key or network request is needed after download.
 
-[**Try the live demo**](https://lokalens-json.teddyf-9719.chatgpt.site) · [Versi Indonesia](README.id.md) · [Field test](FIELD-TEST.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Try the live demo**](https://sunaliagus.github.io/lokalens-json/) · [Versi Indonesia](README.id.md) · [Field test](FIELD-TEST.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ![LokaLens reviewing an Indonesian checkout translation](https://raw.githubusercontent.com/sunaliagus/lokalens-json/main/demo.png)
 
 ## Use in your project
 
-Open the [online checker](https://lokalens-json.teddyf-9719.chatgpt.site) and click **Try fixed example** to compare a broken checkout with its corrected translation. Files are processed in your browser. [Download a single offline HTML file](https://lokalens-json.teddyf-9719.chatgpt.site/LokaLens.html) for disconnected work.
+Open the [online checker](https://sunaliagus.github.io/lokalens-json/) and click **Try fixed example** to compare a broken checkout with its corrected translation. Files are processed in your browser. [Download a single offline HTML file](https://sunaliagus.github.io/lokalens-json/LokaLens.html) for disconnected work.
 
 Install [LokaLens 0.2.0 from npm](https://www.npmjs.com/package/lokalens-json/v/0.2.0) with Node 20+. Substitute the paths to your own locale files.
 
