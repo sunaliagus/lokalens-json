@@ -2,7 +2,9 @@
 
 Catch broken translation variables before a release. Translators can open a local HTML page, while maintainers can run the same checks in CI. No install, account, API key or network request is needed after download.
 
-[**Try the live demo**](https://sunaliagus.github.io/lokalens-json/) · [Versi Indonesia](README.id.md) · [Field test](FIELD-TEST.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Try the live demo**](https://sunaliagus.github.io/lokalens-json/) · [Versi Indonesia](README.id.md) · [Field test](FIELD-TEST.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
+
+[![Translation checks](https://github.com/sunaliagus/lokalens-json/actions/workflows/check.yml/badge.svg)](https://github.com/sunaliagus/lokalens-json/actions/workflows/check.yml) [![npm](https://img.shields.io/npm/v/lokalens-json.svg)](https://www.npmjs.com/package/lokalens-json)
 
 ![LokaLens reviewing an Indonesian checkout translation](https://raw.githubusercontent.com/sunaliagus/lokalens-json/main/demo.png)
 
@@ -10,10 +12,10 @@ Catch broken translation variables before a release. Translators can open a loca
 
 Open the [online checker](https://sunaliagus.github.io/lokalens-json/) and click **Try fixed example** to compare a broken checkout with its corrected translation. Files are processed in your browser. [Download a single offline HTML file](https://sunaliagus.github.io/lokalens-json/LokaLens.html) for disconnected work.
 
-Install [LokaLens 0.2.0 from npm](https://www.npmjs.com/package/lokalens-json/v/0.2.0) with Node 20+. Substitute the paths to your own locale files.
+Install [LokaLens from npm](https://www.npmjs.com/package/lokalens-json) with Node 20+. Substitute the paths to your own locale files.
 
 ```sh
-npm install --save-dev lokalens-json@0.2.0
+npm install --save-dev lokalens-json
 npx lokalens locales/en.json locales/id.json --locale id
 ```
 
@@ -63,6 +65,6 @@ Paths use JSON Pointer escaping. Checked counts comparisons of leaf strings. A w
 ## Scope and limitations
 
 - UTF-8 JSON objects with nested string leaves, up to 2 million UTF-16 units per file and 64 levels. Duplicate keys are rejected. Empty source catalogs are allowed. Extra target branches are reported at the top of the branch.
-- Recognizes simple `{{name}}`, `{{- name}}`, `{name}` and `${name}` tokens with ASCII identifiers. Order, repetition and formatter changes are ignored. No ICU MessageFormat, HTML, printf, ordinal or full framework parsing.
+- Recognizes simple `{{name}}`, `{{- name}}`, `{name}` and `${name}` tokens with ASCII identifiers, printf-style placeholders (`%s`, `%1$d`, `%(name)s`), and HTML tag names. Order, repetition and formatter changes are ignored. No ICU MessageFormat, ordinal or full framework parsing; HTML attributes are not compared, only tag names.
 - Missing keys can be intentional fallbacks. A passing result cannot establish fluency, accuracy or complete coverage. The browser shows the first 200 issues and exports all of them.
 - Early preview. Next priorities are real-world false-positive reports, explicit plural family configuration and checks for changes against a baseline.

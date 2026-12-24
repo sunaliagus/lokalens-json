@@ -1,6 +1,6 @@
 {
   "name": "lokalens-json",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Offline JSON localization checks for translators and CI",
   "license": "MIT",
   "main": "core.js",
@@ -24,7 +24,9 @@
     "index.d.ts",
     "README.id.md",
     "CONTRIBUTING.md",
-    "FIELD-TEST.md"
+    "FIELD-TEST.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "types": "index.d.ts",
   "repository": {
@@ -47,5 +49,6 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
-  }
+  },
+  "author": "Sunali Agus Eko Purnomo"
 }

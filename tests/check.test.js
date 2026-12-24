@@ -66,3 +66,28 @@ test('offline bundle embeds the current checker',()=>{
 test('optional formatter respects unescaped tokens',()=>{
   assert.equal(check({a:'{{-price, number}}'},{a:'{{ - price }}'}).errors,0)
 })
+test('printf placeholders must survive translation',()=>{
+  assert.equal(check({a:'Hello %s, you have %d items'},{a:'Halo, kamu punya barang'}).errors,2)
+  assert.equal(check({a:'Hello %s'},{a:'Halo %s'}).errors,0)
+})
+test('printf positional and named forms are distinct',()=>{
+  assert.equal(check({a:'%1$s has %2$d points'},{a:'%2$d poin untuk %1$s'}).errors,0)
+  assert.equal(check({a:'%(name)s has %(count)d points'},{a:'%(name)s punya poin'}).errors,1)
+  assert.equal(check({a:'100% sure'},{a:'100% yakin'}).errors,0)
+})
+test('lost HTML markup is reported',()=>{
+  const r=check({a:'Click <b>here</b> to <a href="/x">continue</a>'},{a:'Klik di sini untuk lanjut'})
+  assert.deepEqual(r.issues.map(i=>i.code),['lost-tag','lost-tag'])
+  assert.equal(check({a:'Click <b>here</b>'},{a:'Klik <b>di sini</b>'}).errors,0)
+})
+test('unexpected HTML markup is reported',()=>{
+  assert.equal(check({a:'Plain text'},{a:'Teks <script>alert(1)</script>'}).issues[0].code,'new-tag')
+})
+test('non-string locale gets a clear error',()=>{
+  assert.throws(()=>audit('{}','{}',123),/Unsupported locale/)
+})
+test('CLI --version prints the package version',()=>{
+  const r=cli('--version')
+  assert.equal(r.status,0)
+  assert.equal(r.stdout.trim(),require('../package.json').version)
+})

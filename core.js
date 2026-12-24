@@ -31,12 +31,28 @@ const LokaLens = (() => {
     return tree
   }
   function tokens(value) {
-    return new Set([...value.matchAll(/\{\{\s*(?:(-)\s*)?([\w.$-]+)\s*(?:,[^{}]*)?\}\}|\$\{([\w.$-]+)\}|(?<!\{)\{([\w.$-]+)\}(?!\})/g)]
-      .map(m => m[2] ? '{{' + (m[1] || '') + m[2] + '}}' : m[0]))
+    const found = [...value.matchAll(/\{\{\s*(?:(-)\s*)?([\w.$-]+)\s*(?:,[^{}]*)?\}\}|\$\{([\w.$-]+)\}|(?<!\{)\{([\w.$-]+)\}(?!\})/g)]
+      .map(m => m[2] ? '{{' + (m[1] || '') + m[2] + '}}' : m[0])
+    // printf-style placeholders (%s, %1$d, %(name)s) break apps when dropped
+    // or renumbered. %% is an escaped literal percent, not a placeholder.
+    for (const m of value.matchAll(/%(?:\(([\w.$-]+)\)|(\d+)\$)?[-+0#]*\d*(?:\.\d+)?[sdifFeEgGxXoc]/g))
+      found.push(m[1] ? '%(' + m[1] + ')' + m[0].at(-1)
+        : '%' + (m[2] ? m[2] + '$' : '') + m[0].at(-1))
+    return new Set(found)
+  }
+  function tags(value) {
+    // Multiset of HTML tag names, so losing one of two <b> tags is caught.
+    const counts = new Map()
+    for (const m of value.matchAll(/<\/?([a-zA-Z][\w-]*)(?:\s[^<>]*)?\/?>/g)) {
+      const name = m[1].toLowerCase()
+      counts.set(name, (counts.get(name) || 0) + 1)
+    }
+    return counts
   }
   function audit(source, target, locale = 'id', plural = true) {
     const a = parse(source, 'Source'), b = parse(target, 'Target')
-    if (!Intl.PluralRules.supportedLocalesOf([locale]).length) throw Error('Unsupported locale')
+    if (typeof locale !== 'string' || !Intl.PluralRules.supportedLocalesOf([locale]).length)
+      throw Error('Unsupported locale')
     const forms = new Intl.PluralRules(locale).resolvedOptions().pluralCategories
     function validateSource(node, path) {
       if (typeof node === 'string') return
@@ -84,6 +100,13 @@ const LokaLens = (() => {
       const left = tokens(x), right = tokens(y)
       for (const name of left) if (!right.has(name)) report(path, 'lost-token', 'Restore ' + name)
       for (const name of right) if (!left.has(name)) report(path, 'new-token', 'Verify unexpected ' + name)
+      const leftTags = tags(x), rightTags = tags(y)
+      for (const [name, count] of leftTags)
+        if ((rightTags.get(name) || 0) < count)
+          report(path, 'lost-tag', 'Restore <' + name + '> markup from the source')
+      for (const [name, count] of rightTags)
+        if ((leftTags.get(name) || 0) < count)
+          report(path, 'new-tag', 'Verify unexpected <' + name + '> markup')
     }
     compare(a, b, '')
     const errors = issues.filter(x => x.severity === 'error').length

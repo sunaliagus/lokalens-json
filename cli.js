@@ -3,13 +3,14 @@
 const fs = require('node:fs')
 const {parseArgs} = require('node:util')
 const {audit} = require('./core')
-const usage = 'lokalens SOURCE.json TARGET.json --locale id [--literal] [--json] [--strict]'
+const usage = 'lokalens SOURCE.json TARGET.json --locale id [--literal] [--json] [--strict] [--version]'
 try {
   const {values, positionals} = parseArgs({allowPositionals:true, options:{
     locale:{type:'string'}, literal:{type:'boolean'}, json:{type:'boolean'},
-    strict:{type:'boolean'}, help:{type:'boolean'}
+    strict:{type:'boolean'}, help:{type:'boolean'}, version:{type:'boolean'}
   }})
-  if (values.help) console.log(usage)
+  if (values.version) console.log(require('./package.json').version)
+  else if (values.help) console.log(usage)
   else {
     if (positionals.length !== 2 || !values.locale) throw Error(usage)
     const [a,b] = positionals.map(file => {
